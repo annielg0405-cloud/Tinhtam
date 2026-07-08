@@ -1,0 +1,235 @@
+        <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chùa Tịnh Tâm Online 🧘</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #0f0c1b);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Hiệu ứng vật phẩm tâm linh rơi lãng đãng */
+        .spiritual-drop {
+            position: absolute;
+            font-size: 24px;
+            animation: fallDown 5s linear infinite;
+            opacity: 0.5;
+            top: -50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes fallDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+        /* Giao diện điện thờ / hộp tịnh tâm */
+        .temple-container {
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            border-radius: 28px;
+            padding: 35px 20px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.1);
+            text-align: center;
+            z-index: 10;
+            color: #fff;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .temple-icon {
+            font-size: 75px;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        /* Lá bùa hộ mệnh màu đỏ chữ vàng ban lệnh */
+        .bua-ho-menh {
+            display: inline-block;
+            background: #c0392b;
+            color: #f1c40f;
+            font-weight: bold;
+            padding: 6px 18px;
+            border: 2px solid #f1c40f;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(192, 57, 43, 0.7);
+            letter-spacing: 3px;
+        }
+        /* Dòng chữ XIN HÃY TỊNH TÂM hiệu ứng phát sáng neon lục */
+        .tinhtam-text {
+            font-size: 26px;
+            color: #2ecc71;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 20px 0;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 6px #2ecc71, 0 0 12px #2ecc71, 0 0 20px #27ae60; }
+            to { text-shadow: 0 0 18px #2ecc71, 0 0 28px #2ecc71, 0 0 40px #2ecb71; }
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #bdc3c7;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        /* Các nút tương tác tâm linh */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn-spiritual {
+            color: #fff;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        .btn-mo {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.4);
+            border: 2px solid #f39c12;
+        }
+        .btn-chuong {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            color: #2c3e50;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+            border: 2px solid #fff;
+        }
+        .btn-spiritual:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="temple-container">
+        <div class="temple-icon">🛕</div>
+        <div class="bua-ho-menh">敕令 🌟 BÙA HỘ THÂN 🌟 敕令</div>
+        
+        <div class="tinhtam-text">Xin Hãy Tịnh Tâm</div>
+        
+        <p class="subtitle">Buông bỏ muộn phiền, gõ mõ giải nghiệp,<br>nghe tiếng chuông chùa tìm lại an yên. 🙏</p>
+
+        <div class="btn-group">
+            <button class="btn-spiritual btn-mo" onclick="playMo()">Gõ Mõ (Cốc Cốc) 🔨</button>
+            <button class="btn-spiritual btn-chuong" onclick="playChuong()">Thỉnh Chuông (Oonggg) 🔔</button>
+        </div>
+    </div>
+
+    <script>
+        // Thiết lập hệ thống âm thanh tự động bằng code (Web Audio API)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // Hàm tạo tiếng gõ mõ
+        function playMo() {
+            triggerVisualEffects();
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(180, audioCtx.currentTime); // Tần số trầm của tiếng mõ gỗ
+            
+            // Tạo độ bật và tắt cực nhanh của tiếng mõ
+            gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.15);
+        }
+
+        // Hàm tạo tiếng chuông chùa ngân vang
+        function playChuong() {
+            triggerVisualEffects();
+            
+            const now = audioCtx.currentTime;
+            
+            // Tiếng chuông chùa cần nhiều tần số hòa quyện để tạo độ ngân
+            const freqs = [150, 300, 450, 600]; 
+            
+            freqs.forEach((f, index) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, now);
+                
+                // Tiếng chuông ngân dài từ 2 đến 3 giây
+                const volume = index === 0 ? 0.6 : 0.2; // Tần số nền lớn hơn
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start(now);
+                osc.stop(now + 2.5);
+            });
+        }
+
+        // Tạo hiệu ứng vật phẩm bay ra khi bấm nút tương tác
+        function triggerVisualEffects() {
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createSpiritualDrop, i * 60);
+            }
+        }
+
+        // Tạo bùa và hoa sen rơi ngẫu nhiên từ trên xuống
+        function createSpiritualDrop() {
+            const items = ['🏮', '🌸', '📿', '✨', '🧘', '🍂', '📜'];
+            const drop = document.createElement('div');
+            drop.classList.add('spiritual-drop');
+            drop.innerText = items[Math.floor(Math.random() * items.length)];
+            drop.style.left = Math.random() * 100 + "vw";
+            drop.style.animationDuration = Math.random() * 2 + 3 + "s";
+            drop.style.fontSize = Math.random() * 18 + 16 + "px";
+            document.body.appendChild(drop);
+            
+            setTimeout(() => {
+                drop.remove();
+            }, 5000);
+        }
+
+        // Tự động rơi lãng đãng khi vừa vào trang web
+        setInterval(createSpiritualDrop, 500);
+    </script>
+</body>
+</html>
